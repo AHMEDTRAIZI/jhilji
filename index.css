@@ -1,0 +1,265 @@
+/* ==========================================================================
+   IPTV KAUFEN DEUTSCH - CORE CRITICAL PATH & MODERN CONTAINMENT STYLESHEET
+   Optimized for Core Web Vitals (LCP, CLS, INP, FID) & Cross-Browser Perf
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base & Critical Viewport Reset
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #00D2FF #0B0B0B;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0B0B0B;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. Interaction to Next Paint (INP) & Tap Response Optimization
+   Eliminates the 300ms double-tap delay on mobile touch devices
+   -------------------------------------------------------------------------- */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"],
+[tabindex] {
+  touch-action: manipulation;
+}
+
+/* Prevent layout shifts from missing image/media dimensions */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  content-visibility: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography & Cumulative Layout Shift (CLS) Prevention
+   -------------------------------------------------------------------------- */
+.font-serif {
+  font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #FFFFFF;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+/* Numbers & Tabular data stabilization */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   4. Modern CSS Containment & Critical Path Rendering
+   Skips rendering cost for off-screen sections until scrolled into view
+   -------------------------------------------------------------------------- */
+
+/* Below-the-fold Landing Page Sections */
+#features,
+#app-support,
+#stats,
+#how-it-works,
+#pricing,
+#blog-preview,
+#reviews,
+#compatibility,
+#faq,
+#final-cta,
+#footer,
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
+/* Isolated Content Containers (Style, Layout & Paint Isolation) */
+.contain-paint {
+  contain: paint;
+}
+
+.contain-layout {
+  contain: layout;
+}
+
+.contain-content {
+  contain: content;
+}
+
+/* Pricing, Feature & Review Cards Layout Isolation */
+.pricing-card,
+.feature-card,
+.review-card,
+.faq-card,
+.channel-item {
+  contain: layout style paint;
+}
+
+/* Infinite Marquee Layout Isolation (Prevents horizontal reflow cascades) */
+.marquee-container,
+.channel-marquee {
+  contain: content;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Fixed Floating Widgets (Strict layout & paint containment) */
+.floating-widget,
+.social-proof-toast,
+.live-chat-bubble,
+.back-to-top-btn,
+.whatsapp-floating-btn {
+  contain: strict;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   5. Brand Styling & Visual Accents
+   -------------------------------------------------------------------------- */
+.text-gold {
+  color: #00D2FF;
+}
+
+.bg-gold {
+  background-color: #00D2FF;
+}
+
+.border-gold {
+  border-color: #00D2FF;
+}
+
+.gold-glow {
+  transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 25px rgba(0, 210, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   6. Cross-Browser Custom Scrollbars
+   -------------------------------------------------------------------------- */
+/* WebKit (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00D2FF;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00B4DB;
+}
+
+/* Inner Component Scrollbars */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #00D2FF #141414;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #00D2FF;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Hardware-Accelerated Animations
+   -------------------------------------------------------------------------- */
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Mobile Safe Area & Accessibility Optimizations
+   -------------------------------------------------------------------------- */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 16px);
+}
+
+/* Respect user preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Print Optimization
+   -------------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print,
+  .floating-widget,
+  .whatsapp-floating-btn,
+  .live-chat-bubble {
+    display: none !important;
+  }
+}
